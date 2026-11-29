@@ -43,7 +43,11 @@ fun DownloadList(modifier: Modifier = Modifier) {
     if (items.isEmpty()) return
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("다운로드", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("다운로드", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+            // 끝난 작업 기록만 지운다. 진행 중인 작업과 저장된 파일은 그대로다.
+            if (works.any { it.state.isFinished }) TextButton(onClick = { workManager.pruneWork() }) { Text("내역 지우기") }
+        }
         items.forEach { work -> DownloadRow(work, onCancel = { workManager.cancelWorkById(work.id) }) }
     }
 }
